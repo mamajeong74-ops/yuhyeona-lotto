@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f3">
+<title>매주 로또 무료 번호 | 유현아</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcfbf8;color:#302523;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #764218;outline-offset:4px}[hidden]{display:none!important}.wrap{width:min(1080px,100% - 44px);margin-inline:auto}header{background:#fcfbf8;border-bottom:1px solid #e8e1d6}nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:850}.chat{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:12px 24px;min-height:58px;border-radius:999px;background:#ffe51c;color:#44272a;text-align:center;text-decoration:none;font-size:1.15rem;font-weight:850;line-height:1.2}.chat:hover{background:#ffda00}nav .chat{min-height:44px;padding:8px 14px;font-size:.9rem}.chat-icon{position:relative;width:1.16em;height:.88em;flex:none;border-radius:50%;background:currentColor}.chat-icon::after{content:"";position:absolute;bottom:-.13em;left:.1em;width:.36em;height:.33em;background:currentColor;clip-path:polygon(45% 0,100% 30%,0 100%)}
+.hero{background:#f4efe7;padding:56px 0 36px}.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:40px}.hero h1{font-size:clamp(2.5rem,6.4vw,5.2rem);letter-spacing:-.085em;line-height:1.05;margin:6px 0 18px}.hero p{margin:0 0 20px;font-size:1.125rem}.hero .chat{background:#ffe51c;color:#44272a}.hero .chat:hover{background:#ffda00}.hero .free-cta{background:#fff4a0}.hero-cta-note{display:block;margin-top:7px;font-size:.875rem;font-weight:750}.offer{background:#fffdf9;border:1px solid #e0d6c7;border-radius:16px;padding:16px 20px}.offer h2{margin:0 0 5px;font-size:1.4rem}.offer p{margin:0;font-size:1rem}.offer small{display:block;margin-top:8px;font-size:.875rem;color:#624c39}
+.block{padding:42px 0 0}.block h2{font-size:clamp(1.65rem,4vw,2.3rem);margin:0 0 12px;letter-spacing:-.05em}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}.stats div,.panel{border:1px solid #e7daba;border-radius:18px;background:white}.stats div{padding:12px;text-align:center}.stats dt{font-weight:750}.stats dd{margin:0;font-weight:900;font-size:clamp(1.4rem,5vw,2.4rem);line-height:1.25}.note{color:#624c39;font-size:.875rem;margin:8px 0 0}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{padding:16px}.panel h3{margin:0 0 10px;font-size:1.2rem}.panel figure{margin:0}.panel img{display:block;width:100%;height:350px;object-fit:contain;background:#f0ece1;border-radius:12px}.panel figcaption{margin-top:10px;padding:12px 14px;background:#fffdf5;border:1px solid #ede3c5;border-radius:12px}.panel figcaption strong{display:block;font-size:1.1rem}.panel figcaption p{margin:6px 0 0}.panel figcaption span{display:block;color:#624c39;font-size:.875rem}.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}.controls button{border:1px solid #ded3b8;border-radius:99px;background:#fffdf5;padding:7px 11px;min-height:44px;font-size:.875rem}.controls button:hover{background:#fff1a2}.counter{margin-left:auto;color:#624c39;font-size:.875rem}.closing{margin:22px 0 36px;text-align:center}.mobile-chat{display:none}
+@media(max-width:660px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.wrap{width:calc(100% - 32px)}nav{min-height:62px;font-size:.875rem}.hero{padding:28px 0 30px}.hero-grid,.gallery-grid{grid-template-columns:1fr;gap:16px}.hero h1{margin:0 0 12px}.hero p{font-size:1rem;margin-bottom:12px}.offer{padding:14px 16px}.block{padding-top:30px}.panel img{height:300px}.mobile-chat{display:block;position:fixed;z-index:2;inset:auto 0 0;background:#fffdf5;border-top:1px solid #e9e1c7;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}.mobile-chat .chat{display:flex}}
+.hero .hero-label{margin-bottom:8px;font-size:.925rem;font-weight:800}
+.hero h1{font-size:clamp(2.55rem,6vw,4.9rem)}
+.hero h1 span{display:block;margin-top:5px}
+.rank-picker{display:flex;gap:6px;padding:5px;margin-bottom:14px;border-radius:999px;background:#f2e9cc;width:fit-content}
+.rank-picker button{min-height:44px;padding:7px 16px;border:0;border-radius:999px;background:transparent;font-weight:750}
+.rank-picker button[aria-pressed="true"]{background:#352821;color:#fff5bf}
+.photo-panels{max-width:760px}.photo-panels img{height:clamp(290px,55vw,490px)}
+.photo-panels figure{touch-action:pan-y}
+.free-cta,.offer mark{color:#352821;background:#ffe51c;border-radius:.35em;padding:.12em .35em;font-weight:900}
+.site-brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#ffe51c;color:#44272a;font-size:1.05rem;font-weight:900}
+.brand-mark .chat-icon{font-size:1.3rem}
+.brand-copy{display:grid;gap:3px;line-height:1.16}
+.brand-copy strong{font-size:1.15rem;font-weight:900;letter-spacing:-.04em}
+.brand-copy>span{font-size:.8rem;font-weight:700;color:#624c39}
+@media(max-width:370px){.site-brand{gap:7px}.brand-mark{width:34px;height:34px;flex-basis:34px}}
+.photo-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.photo-review{position:relative;overflow:hidden;background:#fff;border:1px solid #e7daba;border-radius:20px}
+.featured-review{grid-column:1 / -1;background:#fff3b1;border-color:#e7c54e}
+.featured-review::after{content:"“";position:absolute;top:-36px;right:16px;color:#79590015;font:bold 180px Georgia,serif;pointer-events:none}
+.review-copy{position:relative;z-index:1;padding:19px 20px 21px}
+.featured-review .review-copy{padding:22px 24px 24px}
+.review-meta{display:flex;align-items:center}
+.review-stars{color:#795800;letter-spacing:.11em;white-space:nowrap}
+.review-copy h3{margin:7px 0 6px;font-size:1.22rem;letter-spacing:-.035em}
+.featured-review h3{font-size:1.5rem}
+.review-copy p{max-width:64ch;margin:0;color:#513b2b}
+@media(max-width:660px){.photo-review-grid{grid-template-columns:1fr}.featured-review .review-copy{padding:18px 20px 20px}}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"copy portrait" "action portrait";align-items:start;column-gap:clamp(25px,5vw,62px);row-gap:18px}
+.hero-copy{grid-area:copy;align-self:end}
+.hero-copy>p:last-child{margin-bottom:0}
+.hero-action{grid-area:action;justify-self:start}
+.hero{padding-bottom:36px}
+.hero-portrait{grid-area:portrait;align-self:end;justify-self:center;width:min(100%,330px);margin:0 0 -36px}
+.hero-portrait img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:bottom center}
+@media(max-width:660px){
+.hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);grid-template-areas:"copy portrait" "action action";gap:15px 12px;align-items:center}
+.hero-copy{align-self:center}
+.hero .hero-label{font-size:.79rem;margin-bottom:7px}
+.hero h1{font-size:clamp(1.55rem,6.6vw,2.7rem);letter-spacing:-.07em}
+.hero-copy>p:last-child{font-size:.9rem}
+.hero{padding-bottom:30px}
+.hero-portrait{align-self:end;margin:0}
+.hero-portrait img{max-height:260px;-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,#000 82%,transparent 100%)}
+.hero-action{justify-self:stretch}
+}
+.stats dd{font-variant-numeric:tabular-nums}
+@media(max-width:660px) and (prefers-reduced-motion:no-preference){
+.mobile-chat .chat{position:relative;overflow:hidden;isolation:isolate}
+.mobile-chat .chat::after{content:"";position:absolute;inset:-35% auto -35% -34%;width:23%;pointer-events:none;background:linear-gradient(90deg,transparent,#fff9bd88,transparent);transform:skewX(-23deg);animation:mobile-chat-shine 5s linear infinite}
+}
+@keyframes mobile-chat-shine{0%,82%{left:-34%;opacity:0}84%{opacity:1}98%{left:115%;opacity:.8}100%{left:115%;opacity:0}}
+.hero-portrait{position:relative}
+.portrait-signature{position:absolute;right:0;bottom:48px;display:grid;gap:2px;padding:10px 15px;background:#fffdf9;color:#403228;border:1px solid #e0d6c7;border-radius:12px;box-shadow:0 4px 14px #30252315;line-height:1.25}
+.portrait-signature strong{font-size:1rem}
+.portrait-signature span{font-size:.8rem;color:#624c39}
+.stats div::after{content:"";display:block;width:26px;height:2px;margin:9px auto 0;border-radius:2px;background:#b79350}
+.stat-unit{margin-left:.18em;font-size:.53em}
+.photo-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.photo-thumb{display:block;padding:3px;min-width:0;border:0;border-radius:10px;background:#f4efe7}
+.photo-thumb[aria-current="true"]{background:#eadcc5}
+.photo-panels .panel,.photo-panels figcaption{border:0}
+.photo-thumbs .photo-thumb img{display:block;width:100%;height:clamp(64px,13vw,104px);object-fit:contain;border-radius:6px}
+@media(max-width:660px){.portrait-signature{right:0;bottom:0;padding:6px 8px}.portrait-signature strong{font-size:.8rem}.portrait-signature span{font-size:.735rem}}
+.hero-portrait{width:min(100%,365px);align-self:end;margin:0 0 -36px}
+.hero-portrait img{border-radius:0;max-height:420px}
+.portrait-signature{bottom:34px}
+@media(max-width:660px){.hero-portrait{margin:0}.hero-portrait img{max-height:260px;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}.portrait-signature{position:static;margin-top:5px;width:max-content;max-width:100%}}
+.hero-copy>p:last-child strong{color:#61431e}
+.hero-grid{row-gap:20px}
+.benefit-bar{background:#eee7db;border-bottom:1px solid #e2d7c8;color:#403228}
+.benefit-bar-inner{display:flex;align-items:center;flex-wrap:wrap;gap:5px 18px;padding-block:12px;font-size:.94rem}
+.benefit-bar-inner span{color:#624c39}
+.photo-panels{max-width:860px}
+.photo-panels .carousel figure img{height:clamp(320px,62vw,560px)}
+.photo-review .review-copy{padding:22px 24px 25px}
+.review-copy p{line-height:1.75}
+@media(max-width:660px){
+.hero-grid{row-gap:14px}
+.benefit-bar-inner{display:grid}
+.photo-panels .carousel figure img{height:clamp(310px,108vw,450px)}
+.photo-review .review-copy{padding:17px 18px 20px}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="상단 메뉴"><span class="site-brand"><span class="brand-mark" aria-hidden="true"><span class="chat-icon"></span></span><span class="brand-copy"><strong>유현아 담당자</strong><span>로또 번호 안내</span></span></span><a class="chat" href="https://pf.kakao.com/_uhrxmX/chat"><span class="chat-icon" aria-hidden="true"></span>카카오톡 문의하기</a></nav></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="hero-label">유현아 담당자 · 카카오톡 상담</p>
+<h1>매주 무료<br>로또 번호</h1>
+<p>카카오톡 상담 완료 시 <strong>5만 원 지급</strong></p>
+</div>
+<figure class="hero-portrait"><img src="hero-profile-cutout.png" alt="인물 사진" fetchpriority="high"><figcaption class="portrait-signature"><strong>유현아 담당자</strong><span>카카오톡 상담</span></figcaption></figure>
+<a class="chat hero-action" href="https://pf.kakao.com/_uhrxmX/chat"><span class="chat-icon" aria-hidden="true"></span>카카오톡 문의하기</a>
+</div></section>
+<aside class="benefit-bar" aria-label="추가 혜택"><div class="wrap benefit-bar-inner">
+<strong>매주 로또 구매지원금 지급</strong>
+<span>로또 구매 인증 시 매주 추첨을 통한 사은품 100% 지급</span>
+</div></aside>
+<div class="wrap">
+<section class="block" aria-labelledby="stats"><h2 id="stats">7년 당첨 집계</h2><dl class="stats"><div><dt>1등</dt><dd aria-label="28명"><span class="count-up" aria-hidden="true">28</span><span class="stat-unit" aria-hidden="true">명</span></dd></div><div><dt>2등</dt><dd aria-label="54명"><span class="count-up" aria-hidden="true">54</span><span class="stat-unit" aria-hidden="true">명</span></dd></div><div><dt>3등</dt><dd aria-label="227명"><span class="count-up" aria-hidden="true">227</span><span class="stat-unit" aria-hidden="true">명</span></dd></div></dl></section>
+<section class="block" aria-labelledby="photos"><h2 id="photos">회차별 당첨 사례</h2>
+<div class="rank-picker" aria-label="당첨 등급" hidden>
+<button type="button" aria-pressed="true" aria-controls="first-prize">1등 당첨 사례</button>
+<button type="button" aria-pressed="false" aria-controls="second-prize">2등 당첨 사례</button>
+</div>
+<div class="photo-panels">
+<div class="panel carousel" id="first-prize"><h3>1등 당첨 사례</h3>
+<figure><img src="tickets/1248.jpeg" alt="제1248회 복권 사진" loading="lazy"><figcaption><strong>제1248회</strong></figcaption></figure>
+<figure hidden><img src="tickets/1251.jpeg" alt="제1251회 복권 사진" loading="lazy"><figcaption><strong>제1251회</strong></figcaption></figure>
+<figure hidden><img src="tickets/1253.jpeg" alt="제1253회 복권 사진" loading="lazy"><figcaption><strong>제1253회</strong></figcaption></figure>
+<div class="photo-thumbs" role="group" aria-label="사진 미리보기" hidden></div>
+<div class="controls" hidden><button type="button" data-step="-1" aria-label="1등 이전 사진">이전</button><button type="button" data-step="1" aria-label="1등 다음 사진">다음</button><span class="counter">1 / 3</span></div>
+</div>
+<div class="panel carousel" id="second-prize"><h3>2등 당첨 사례</h3>
+<figure><img src="tickets/1249.jpeg" alt="제1249회 복권 사진" loading="lazy"><figcaption><strong>제1249회</strong></figcaption></figure>
+<figure hidden><img src="tickets/1250.jpeg" alt="제1250회 복권 사진" loading="lazy"><figcaption><strong>제1250회</strong></figcaption></figure>
+<figure hidden><img src="tickets/1251.jpeg" alt="제1251회 복권 사진" loading="lazy"><figcaption><strong>제1251회</strong></figcaption></figure>
+<div class="photo-thumbs" role="group" aria-label="사진 미리보기" hidden></div>
+<div class="controls" hidden><button type="button" data-step="-1" aria-label="2등 이전 사진">이전</button><button type="button" data-step="1" aria-label="2등 다음 사진">다음</button><span class="counter">1 / 3</span></div>
+</div>
+</div></section>
+
+<section class="block photo-reviews" aria-labelledby="photo-reviews">
+<h2 id="photo-reviews">당첨 이야기</h2>
+<div class="photo-review-grid">
+<article class="photo-review featured-review">
+<div class="review-copy"><div class="review-meta"><span class="review-stars" aria-hidden="true">★★★★★</span></div>
+<h3>1등 당첨 후기</h3><p>번호를 하나씩 맞춰 보는데 마지막 숫자까지 같아서 화면이랑 종이를 계속 맞춰 보고 있었어요. 제가 잘못 본 줄 알고 처음부터 다시 확인했네요. 인생 통틀어 가장 기분 좋은 날이었습니다. 너무 감사합니다.</p></div>
+</article>
+<article class="photo-review">
+<div class="review-copy"><div class="review-meta"><span class="review-stars" aria-hidden="true">★★★★★</span></div>
+<h3>2등 당첨 후기</h3><p>처음엔 반신반의하면서 번호를 받아 봤어요. 당연히 처음부터 기대하지는 않았지만, 무료로 번호를 주신다길래 속는 셈 치고 꾸준히 받은 번호로 구매했더니 2등에 당첨됐네요. 안내해 주신 담당자님, 너무 감사합니다.</p></div>
+</article>
+<article class="photo-review">
+<div class="review-copy"><div class="review-meta"><span class="review-stars" aria-hidden="true">★★★★★</span></div>
+<h3>2등 당첨 후기</h3><p>평소처럼 추첨 결과를 확인하다가 보너스 번호까지 맞은 걸 봤어요. 가족한테 복권을 보여 주면서 같이 확인했는데, 그제야 실감이 났네요. 로또를 구매하기만 하면 커피도 주시고, 매주 무료로 번호도 보내 주시고, 당첨까지 돼서 너무 감사합니다.</p></div>
+</article>
+</div></section>
+<div class="closing"><a class="chat" href="https://pf.kakao.com/_uhrxmX/chat"><span class="chat-icon" aria-hidden="true"></span>카카오톡 문의하기</a></div>
+</div>
+</main>
+<div class="mobile-chat"><a class="chat" href="https://pf.kakao.com/_uhrxmX/chat"><span class="chat-icon" aria-hidden="true"></span>카카오톡 문의하기</a></div>
+<script>
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const stats = document.querySelector('.stats');
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const counts = Array.from(stats.querySelectorAll('.count-up'), node => ({
+    node, total: Number(node.textContent)
+  }));
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const start = performance.now();
+    function animate(now) {
+      const progress = Math.min((now - start) / 980, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      counts.forEach(({node, total}) => { node.textContent = Math.round(total * eased); });
+      if (progress < 1) requestAnimationFrame(animate);
+    }
+    counts.forEach(({node}) => { node.textContent = '0'; });
+    requestAnimationFrame(animate);
+  }, {threshold: .25});
+  observer.observe(stats);
+}
+
+const pickers = Array.from(document.querySelectorAll('.rank-picker button'));
+function selectRank(active) {
+  pickers.forEach(button => {
+    const selected = button === active;
+    button.setAttribute('aria-pressed', selected);
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+  });
+}
+pickers.forEach(button => button.addEventListener('click', () => selectRank(button)));
+selectRank(pickers[0]);
+document.querySelector('.rank-picker').hidden = false;
+
+document.querySelectorAll('.carousel').forEach(gallery => {
+  const slides = Array.from(gallery.querySelectorAll('figure'));
+  const controls = gallery.querySelector('.controls');
+  const counter = gallery.querySelector('.counter');
+  let index = 0;
+  const thumbList = gallery.querySelector('.photo-thumbs');
+  const thumbs = slides.map((slide, position) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'photo-thumb';
+    button.setAttribute('aria-label', slide.querySelector('figcaption').textContent.trim() + ' 사진 보기');
+    const img = document.createElement('img');
+    img.src = slide.querySelector('img').getAttribute('src');
+    img.alt = '';
+    img.loading = 'lazy';
+    button.append(img);
+    button.addEventListener('click', () => {
+      show(position);
+    });
+    thumbList.append(button);
+    return button;
+  });
+  thumbs[0].setAttribute('aria-current', 'true');
+  thumbList.hidden = false;
+  function show(next) {
+    slides[index].hidden = true;
+    thumbs[index].removeAttribute('aria-current');
+    index = (next + slides.length) % slides.length;
+    slides[index].hidden = false;
+    thumbs[index].setAttribute('aria-current', 'true');
+    counter.textContent = (index + 1) + ' / ' + slides.length;
+  }
+  gallery.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => {
+      show(index + Number(button.dataset.step));
+    });
+  });
+  let touchStart;
+  gallery.addEventListener('touchstart', event => {
+    const touch = event.touches[0];
+    touchStart = {x: touch.clientX, y: touch.clientY};
+  }, {passive: true});
+  gallery.addEventListener('touchend', event => {
+    if (!touchStart) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - touchStart.x;
+    const dy = touch.clientY - touchStart.y;
+    touchStart = undefined;
+    if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+    show(index + (dx < 0 ? 1 : -1));
+  }, {passive: true});
+  controls.hidden = false;
+});
+</script>
+</body>
+</html>
